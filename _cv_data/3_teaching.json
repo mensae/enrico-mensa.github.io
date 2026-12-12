@@ -57,6 +57,13 @@
 
 	"Other Lectures & Workshops": [
 		{
+			"title": "Online Laboratories on Generative AI",
+			"subtitle": "University of Turin - Department of Cultures, Politics and Society",
+			"description": "Responsible for Unit 1, 'Come funziona, cosa sa e cosa non sa l'IA generativa', of the department's two online laboratories on the conscious use of generative AI for bachelor's and master's students. I curated the unit's content and delivered the inaugural lecture, which was recorded as part of the laboratory materials.",
+			"url": "https://www.di.unito.it/~mensa/docs/2026_cps_lab.pdf",
+			"date": "December 2026"
+		},        
+		{
 			"title": "Lecture for Ministero dell'Economia e delle Finanze",
             "subtitle": "Dipartimento delle Finanze - Direzione del SIF",
 			"description": "As part of the AI Literacy training program for the Dipartimento delle Finanze – Direzione del Sistema Informativo della Fiscalità, I delivered a 2.5-hour lecture titled \"An introduction to Large Language Models\".",
