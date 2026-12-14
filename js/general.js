@@ -4,42 +4,126 @@ const BPATH = location.hostname.endsWith("github.io")?  REPO+"_cv_data/": "_cv_d
 
 function getDataAndFill(where, containers) {
 
+	// Every file is loaded and parsed on its own: a missing or broken file only
+	// empties its own section, and the problems are logged in the console.
 	return $.when(
-		$.get(BPATH+'0_publications.bib'),
-		$.getJSON(BPATH+'1_career.json'),
-		$.getJSON(BPATH+'2_research.json'),
-		$.getJSON(BPATH+'3_teaching.json'),
-		$.getJSON(BPATH+'4_talks.json'),
-		$.getJSON(BPATH+'5_scicomm.json')
+		loadText('0_publications.bib'),
+		loadText('1_career.json'),
+		loadText('2_research.json'),
+		loadText('3_teaching.json'),
+		loadText('4_talks.json'),
+		loadText('5_scicomm.json')
 
 	).done(function (publications, career, research, teaching, talks, scicomm) {
-		data = {}; 
+		data = {};
 
-		data["publications"] =  bibtexParse.toJSON(publications[0])
-		data["career"] = career[0];
-		data["research"] = research[0];
-		data["teaching"] = teaching[0];
-		data["talks"] = talks[0];
-		data["scicomm"] = scicomm[0];
+		data["publications"] = parseBibSafely(publications, '0_publications.bib');
+		data["career"] = parseJSONSafely(career, '1_career.json');
+		data["research"] = parseJSONSafely(research, '2_research.json');
+		data["teaching"] = parseJSONSafely(teaching, '3_teaching.json');
+		data["talks"] = parseJSONSafely(talks, '4_talks.json');
+		data["scicomm"] = parseJSONSafely(scicomm, '5_scicomm.json');
 
-		// preprocess bib entries
-		preprocessBib(data["publications"])
-		
 		console.log(`All data loaded -> filling ${where}`);
 		if (where === 'HTML') {
 			fillHTML(containers, data);
 		} else {
 			fillLatex(containers, data);
 		}
-
-
-	}).fail(function (jqXHR, textStatus, errorThrown) {
-		console.error('One or more requests failed:', {
-			jqXHR: jqXHR,
-			textStatus: textStatus,
-			errorThrown: errorThrown
-		});
 	});
+}
+
+
+/**
+* Downloads a data file as plain text. Never fails: on a network error it logs
+* and resolves with null, so the other files still get used.
+*/
+function loadText(file) {
+	return $.ajax({ url: BPATH + file, dataType: "text" }).then(
+		function (text) { return text; },
+		function (jqXHR, textStatus) {
+			console.error(`[CV] ${file}: download failed (${jqXHR.status} ${textStatus}) -- section left empty.`);
+			return $.Deferred().resolve(null);
+		}
+	);
+}
+
+
+/**
+* Returns "line L, column C" for a character offset in text.
+*/
+function lineAndColumn(text, offset) {
+	var before = text.substring(0, offset).split("\n");
+	return `line ${before.length}, column ${before[before.length - 1].length + 1}`;
+}
+
+
+/**
+* Parses a JSON data file. A syntax error empties only that section, and the
+* console says where the error is (line and offending text, when the browser
+* reports a position).
+*/
+function parseJSONSafely(text, file) {
+	if (text === null)
+		return {};
+	try {
+		return JSON.parse(text);
+	} catch (e) {
+		var where = "";
+		var pos = /position (\d+)/.exec(e.message);
+		var lc = /line (\d+) column (\d+)/.exec(e.message);
+		if (pos) {
+			var offset = parseInt(pos[1], 10);
+			where = ` at ${lineAndColumn(text, offset)}: "${text.substring(offset - 40, offset + 40).replace(/\s+/g, " ")}"`;
+		} else if (lc) {
+			where = ` at line ${lc[1]}, column ${lc[2]}: "${text.split("\n")[lc[1] - 1].trim()}"`;
+		}
+		console.error(`[CV] ${file}: invalid JSON${where} -- section left empty.`, e.message);
+		return {};
+	}
+}
+
+
+/**
+* Parses and preprocesses the bib one entry at a time, so a malformed entry
+* is skipped instead of breaking the whole site. Each skipped entry is logged
+* with its citation key and line, followed by a summary.
+*/
+function parseBibSafely(text, file) {
+	var entries = [];
+	var skipped = [];
+	if (text === null)
+		return entries;
+
+	var offset = 0;
+	text.split(/^(?=\s*@)/m).forEach(function (chunk) {
+		var start = offset + chunk.indexOf("@");
+		offset += chunk.length;
+		if (chunk.indexOf("@") === -1)
+			return;
+		try {
+			var parsed = bibtexParse.toJSON(chunk);
+			preprocessBib(parsed);
+			entries = entries.concat(parsed);
+		} catch (e) {
+			var key = (/@\w+\s*\{\s*([^,\s]+)/.exec(chunk) || [, "(no key)"])[1];
+			skipped.push(key);
+			console.warn(`[CV] ${file}: skipped entry "${key}" at ${lineAndColumn(text, start)} -- ${e.message || e}`, "\n" + chunk.trim().substring(0, 300));
+		}
+	});
+
+	if (skipped.length > 0)
+		console.warn(`[CV] ${file}: ${entries.length} entries loaded, ${skipped.length} skipped: ${skipped.join(", ")}`);
+	return entries;
+}
+
+
+/**
+* Logs an entry of a JSON section that could not be rendered (and was skipped).
+*/
+function logBrokenEntry(section, entry, error) {
+	var name = (entry && entry.title) ? `"${entry.title}"` : "(untitled)";
+	console.warn(`[CV] ${section}: skipped entry ${name} -- ${error.message || error}`, entry);
 }
 
 

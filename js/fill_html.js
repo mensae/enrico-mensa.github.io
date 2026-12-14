@@ -16,14 +16,18 @@ function fillHTML(containers, data) {
 
 		//console.log(`CATEGORY: ${cat_name}`)
 
-		if (cat_name == "publications") {
-			fillPublications(container, data["publications"]);
-		} else {
-			if (data.hasOwnProperty(cat_name)) {
-				fillAnyCategory(container, data[cat_name]);
+		try { // a broken section must not stop the others
+			if (cat_name == "publications") {
+				fillPublications(container, data["publications"]);
 			} else {
-				console.error("No data for container:", cat_name);
+				if (data.hasOwnProperty(cat_name)) {
+					fillAnyCategory(container, data[cat_name]);
+				} else {
+					console.error("No data for container:", cat_name);
+				}
 			}
+		} catch (e) {
+			console.error(`[CV] ${cat_name}: section could not be rendered --`, e);
 		}
 	});
 
@@ -52,6 +56,8 @@ function fillAnyCategory(container, cat_data) {
 
 			// each element in the subcategory
 			subcat_data.forEach(elem => {
+				var contentBefore = content; // to drop a half-rendered entry
+				try {
 
 				//in common stuff
 				var labelongoing = "";
@@ -91,6 +97,10 @@ function fillAnyCategory(container, cat_data) {
 						content += '</div>'
 				}
 
+				} catch (e) {
+					content = contentBefore;
+					logBrokenEntry(subcat_name, elem, e);
+				}
 			}); // each element
 			
 			content += '</div></div></div>';
