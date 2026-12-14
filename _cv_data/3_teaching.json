@@ -4,9 +4,16 @@
         {
             "title": "Course \"Introduzione all'Informatica e alle Reti\"",
             "subtitle": "University of Turin - Department of Cultures, Politics and Society",
-            "description": "The course (42 hours - 6 CFU) is an introduction to Computer Science and Networks. Topics: representation of information in computers, computer architectures, operative systems, networks and security.",
+            "description": "The course (42 hours - 6 CFU) is an introduction to Computer Science and Networks. Topics: representation of information in computers, computer architectures, operative systems, networks and security. [CPS0202]",
             "url": "https://www.didattica-cps.unito.it/do/corsi.pl/Show?_id=pevb",
-            "date": "since 2023"
+            "date": "since 2023/2024"
+        },
+        {
+            "title": "Course \"Laboratorio di fondamenti e applicazioni di Gen AI\"",
+            "subtitle": "University of Turin - Department of Humanities",
+            "description": "The lab course (18 hours - 3 CFU) for the Bachelor's degree in Communication Sciences is an introduction to Generative AI and Large Language Models for students with a humanities background. Topics: neural networks and LLMs, training and evaluation, risks and limitations, and applications of Gen AI. [STU0999]",
+            "url": "https://comunicazione.campusnet.unito.it/do/corsi.pl/Show?_id=gplf",
+            "date": "since 2026/2027"
         }
     ], 
     "Masters & Schools":
@@ -14,14 +21,14 @@
         {
             "title": "Lecturer in first level Master in Diritto dell'Intelligente Amministrare (MDIA)",
             "subtitle": "University of Turin - Department of Law",
-            "description": "During the MDIA master I lectured 4 hours by providing an overview of the basic concepts of neural networks, embeddings and LLM training. Two demos were presented: one concerning the use of RAGs and the other on data annotation and reinforcement learning from human feedback.",
+            "description": "During the MDIA master I lectured 4 hours by providing an overview of the basic concepts of neural networks, embeddings and LLM training. Two demos were presented: one concerning the use of RAGs and the other on data annotation and reinforcement learning from human feedback. [M11176]",
             "url": "https://www.di.unito.it/~mensa/docs/2026_MDIA_master.pdf",
             "date": "May 2026"
         },        
         {
             "title": "Lecturer in first level Master Etica e Intelligenza Artificiale (MEIA)",
             "subtitle": "University of Turin - Department of Philosophy and Education Sciences",
-            "description": "During the MEIA master I lectured 4 hours on the topic \"A brief introduction to LLMs\". During the lesson I have introduced the basic concepts of neural networks, embeddings and LLMs. A brief practical exercise on the evaluation of LLMs was conducted with the students.",
+            "description": "During the MEIA master I lectured 4 hours on the topic \"A brief introduction to LLMs\". During the lesson I have introduced the basic concepts of neural networks, embeddings and LLMs. A brief practical exercise on the evaluation of LLMs was conducted with the students. [M11164]",
             "url": "https://www.di.unito.it/~mensa/docs/2026_MEIA_master.pdf",
             "date": "May 2026"
         },        
@@ -35,14 +42,14 @@
         {
             "title": "Lecturer in first level Master Etica e Intelligenza Artificiale (MEIA)",
             "subtitle": "University of Turin - Department of Philosophy and Education Sciences",
-            "description": "During the MEIA master I lectured 4 hours on the topic \"A brief introduction to LLMs\". During the lesson I have introduced the basic concepts of neural networks, embeddings and LLMs. A brief practical exercise on the evaluation of LLMs was conducted with the students.",
+            "description": "During the MEIA master I lectured 4 hours on the topic \"A brief introduction to LLMs\". During the lesson I have introduced the basic concepts of neural networks, embeddings and LLMs. A brief practical exercise on the evaluation of LLMs was conducted with the students. [M11164]",
             "url": "https://www.di.unito.it/~mensa/docs/2025_MEIA_master.pdf",
             "date": "June 2025"
         },          
         {
             "title": "Lecturer in Corso Universitario di Aggiornamento Professionale (CUAP)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "During the CUAP \"Data Steward\" I lectured 4 hours on the topic \"ChatGPT: usages and risks\". During the lesson I have introduced the basic concepts of neural networks and Large Language Models. Students were tasked with the development of a little benchmark for the evaluation of ChatGPT in the scope of narrative stories generation.",
+            "description": "During the CUAP \"Data Steward\" I lectured 4 hours on the topic \"ChatGPT: usages and risks\". During the lesson I have introduced the basic concepts of neural networks and Large Language Models. Students were tasked with the development of a little benchmark for the evaluation of ChatGPT in the scope of narrative stories generation. [CFP170]",
             "url": "https://www.di.unito.it/~mensa/docs/2024_cuap_data_steward_proof.pdf",
             "date": "September 2024"
         },        
@@ -178,19 +185,19 @@
         {
             "title": "Didactic Collaboration Scholarship (art. 76)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "The didactic scholarship was focused on providing support to the students of the Programming II course. In detail, the 40 hours of the collaboration were spent in both 1v1 sessions with students.",
+            "description": "The didactic scholarship was focused on providing support to the students of the Programming II course [MFN0585]. The 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
             "date": "September 2022 - April 2023"
         },   
         {
             "title": "Didactic Collaboration Scholarship (art. 76)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "The didactic scholarship was focused on providing support to the students of the Programming II course. In detail, the 40 hours of the collaboration were spent in both 1v1 sessions with students.",
+            "description": "The didactic scholarship was focused on providing support to the students of the Programming II course [MFN0585]. The 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class..",
             "date": "September 2021 - September 2022"
         },        
         {
             "title": "Didactic Collaboration Scholarship (art. 76)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course. In detail, the 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
+            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course [MFN0582]. The 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
             "date": "September 2020 - September 2021"
         },
         {
@@ -202,13 +209,13 @@
         {
             "title": "Didactic Collaboration Scholarship (art. 76)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course. In detail, the 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
+            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course [MFN0582]. The 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
             "date": "September 2018 - September 2019"
         },
         {
             "title": "Didactic Collaboration Scholarship (art. 76)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course (40 hours). During this scholarship I met with students in 1v1 sessions in order to support their understanding of the course.",
+            "description": "The didactic scholarship was focused on providing support to the students of the Programming I course [MFN0582]. The 40 hours of the collaboration were spent in both 1v1 sessions with students and lessons/exercises with the whole class.",
             "date": "September 2017 - September 2018"
         },
         {
@@ -220,7 +227,7 @@
         {
             "title": "Laboratory Assistant (art. 11)",
             "subtitle": "University of Turin - Department of Computer Science",
-            "description": "I worked side to side with the professors of the course \"Development of Software Applications\". I attended to all of the lessons in laboratory and assisted the students during the development of their projects for a total of 75 hours.",
+            "description": "I worked side to side with the professors of the course \"Development of Software Applications\" [MFN0606]. I attended to all of the lessons in laboratory and assisted the students during the development of their projects for a total of 75 hours.",
             "date": "September 2014"
         }        
     ]   
