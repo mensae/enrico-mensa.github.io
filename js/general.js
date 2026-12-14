@@ -4,6 +4,8 @@ const BPATH = location.hostname.endsWith("github.io")?  REPO+"_cv_data/": "_cv_d
 
 function getDataAndFill(where, containers) {
 
+	logLastUpdate();
+
 	// Every file is loaded and parsed on its own: a missing or broken file only
 	// empties its own section, and the problems are logged in the console.
 	return $.when(
@@ -31,6 +33,16 @@ function getDataAndFill(where, containers) {
 			fillLatex(containers, data);
 		}
 	});
+}
+
+
+/**
+* Logs when the site was last updated: the page's Last-Modified header, which
+* GitHub Pages sets at every deploy (i.e. right after each push). No API calls.
+*/
+function logLastUpdate() {
+	var date = new Date(document.lastModified).toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" });
+	console.log(`[CV] Ultimo aggiornamento: ${date}`);
 }
 
 
