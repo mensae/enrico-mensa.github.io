@@ -115,6 +115,13 @@
 	],
 	"Academic": [
 			{
+				"title": "Bachelor Degree Course in Optics and Optometry (Unito, Turin)",
+				"subtitle": "Course Seminar",
+				"description": "Seminar open to all the students of the Bachelor Degree Course in Optics and Optometry; Seminar title: 'Una metafora non basta: come funzionano i LLM'.",
+				"url": "https://www.di.unito.it/~mensa/docs/2026_ottica.pdf",
+				"date": "December 2026"
+			},		
+			{
 				"title": "Department of Computer Science (Unito, Turin)",
 				"subtitle": "Course Seminar",
 				"description": "Course 'Tecnologie del Linguaggio Naturale' (Laurea Magistrale); Seminar title: 'Alcune cose che (forse) non sapete sui LLM'.",
