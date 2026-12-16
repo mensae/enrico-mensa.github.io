@@ -215,6 +215,13 @@
 	],
 	"Media": [
 			{
+				"title": "Fanpage.it",
+				"subtitle": "Web Article - Interview",
+				"description": "Interviewed for Fanpage.it on AI risks and future scenarios, from cybersecurity and misalignment to recursive self-improvement, cryptography and privacy.",
+				"url": "https://www.di.unito.it/~mensa/docs/2026_fanpage_interview.pdf",
+				"date": "December 2026"
+			},
+			{
 				"title": "Grazia",
 				"subtitle": "Article - Expert Commentary",
 				"description": "Provided expert commentary for a Grazia article on Sweden's ban on AI platforms for public employees, arguing for AI literacy and training over prohibition.",
